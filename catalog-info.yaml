@@ -1,0 +1,33 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gilli-danda
+  title: gilli-danda
+  description: na
+  annotations:
+    github.com/project-slug: vdevops1089/gilli-danda
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - python
+    - fastapi
+    - container
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-engineering
+  system: devsecops-idp-platform
+  providesApis:
+    - gilli-danda
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: gilli-danda
+  description: OpenAPI contract for gilli-danda
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/platform-engineering
+  system: devsecops-idp-platform
+  definition:
+    $text: ./openapi.yaml

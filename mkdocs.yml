@@ -1,0 +1,6 @@
+site_name: gilli-danda
+nav:
+  - Overview: index.md
+  - Operations: operations.md
+plugins:
+  - techdocs-core
