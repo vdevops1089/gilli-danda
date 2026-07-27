@@ -2,28 +2,36 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: gilli-danda
-  title: gilli-danda
-  description: na
+  title: Gilli Danda Arena
+  description: Playable client-demo workload delivered through the DevSecOps IDP.
   annotations:
     github.com/project-slug: vdevops1089/gilli-danda
     backstage.io/techdocs-ref: dir:.
   tags:
     - python
     - fastapi
-    - container
+    - react
+    - postgresql
+    - aks
+    - gitops
 spec:
-  type: service
+  type: website
   lifecycle: experimental
   owner: group:default/platform-engineering
   system: devsecops-idp-platform
   providesApis:
     - gilli-danda
+  dependsOn:
+    - resource:default/aks-devsecops-idp
+    - resource:default/acr-devsecopsidp88b8fr
+    - component:default/argocd-gitops
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: gilli-danda
-  description: OpenAPI contract for gilli-danda
+  title: Gilli Danda Arena API
+  description: Health and persistent leaderboard API.
 spec:
   type: openapi
   lifecycle: experimental

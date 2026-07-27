@@ -1,12 +1,37 @@
 openapi: 3.0.3
 info:
-  title: gilli-danda
-  version: 1.0.0
+  title: Gilli Danda Arena
+  version: 2.0.0
+  description: Playable Gilli Danda game and persistent leaderboard.
 paths:
   /health:
     get:
       operationId: health
-      summary: Service health
+      summary: Liveness status
       responses:
-        '200':
-          description: Healthy
+        "200":
+          description: Service is alive
+  /ready:
+    get:
+      operationId: readiness
+      summary: Application and database readiness
+      responses:
+        "200":
+          description: Service is ready
+        "503":
+          description: Database is unavailable
+  /api/scores:
+    get:
+      operationId: listScores
+      summary: Return the leaderboard
+      responses:
+        "200":
+          description: Leaderboard entries
+    post:
+      operationId: createScore
+      summary: Save a completed shot
+      responses:
+        "201":
+          description: Score saved
+        "422":
+          description: Invalid score
