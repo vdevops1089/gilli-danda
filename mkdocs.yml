@@ -1,6 +1,6 @@
-site_name: gilli-danda
+site_name: Gilli Danda Arena
 nav:
-  - Overview: index.md
-  - Operations: operations.md
+  - Overview: docs/index.md
+  - Operations: docs/operations.md
 plugins:
   - techdocs-core

@@ -1,12 +1,31 @@
-# gilli-danda
+# Gilli Danda Arena
 
-na
+Gilli Danda Arena is the playable showcase workload created from the DevSecOps
+IDP golden path.
 
-## Endpoints
+## Gameplay
 
-- `GET /health` – liveness endpoint
-- `GET /docs` – interactive OpenAPI documentation
+1. Move the aim left or right.
+2. Lift the gilli.
+3. Lock the power meter.
+4. Swing when the timing meter enters the target.
+5. The service calculates distance and runs and saves the result.
 
-## Ownership
+## Platform journey
 
-Owner: `group:default/platform-engineering`
+- Backstage owns the component and TechDocs.
+- GitHub Actions tests, scans and builds it.
+- ACR stores the immutable image.
+- Cosign signs the resolved image digest.
+- Git stores the desired deployment state.
+- Argo CD reconciles the application into AKS.
+- Kyverno validates workload security requirements.
+- Grafana provides operational evidence.
+
+## API
+
+- `GET /health`
+- `GET /ready`
+- `GET /api/scores`
+- `POST /api/scores`
+- `GET /docs`
